@@ -1,0 +1,352 @@
+<html>
+    <head>
+        <title>Elite Events - Event Types</title>
+        <style>
+            :root {
+            --primary: #d4af37;
+            --dark: #111111;
+            --light: #f9f9f9;
+            --gray: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://unsplash.com') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+            padding: 0 20px;
+            background-image: url("evnt.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .services {
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.452);
+        }
+
+        .card-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            transform: scale(0.7);
+            transition: var(--transition);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+  
+        .contact {
+            background: var(--dark);
+            color: #ffffff;
+            padding: 100px 8%;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: #222;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+  
+        footer {
+            background: #0a0a0a;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 1px solid #222;
+        }
+        </style>
+        </head>
+        <body>
+        <nav>
+        <div class="logo">ELITE EVENTS</div>
+        <ul class="nav-links">
+            <li><a href="ax.html">Home</a></li>
+            <li><a href="Events.html" style="color: #d4af37;">Events</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="feed.html">Feedback</a></li>
+        </ul>
+        </nav>
+        <section class="services" id="services">
+        <h2 class="section-title">Our Event Expertise</h2>
+        <div class="grid">
+            
+            <div class="card " onclick="openModal('Birthday Parties', 'We design vibrant, fun, and memorable birthday celebrations tailored for all ages with custom themes and entertainment.')">
+                <div class="card-img" style="background-image: url('hbd.jpg');"></div>
+                <div class="card-content">
+                    <h3>Birthday Parties</h3>
+                    <p>Themed decor, custom cakes, and lively entertainment built for unforgettable milestones.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+
+            <div class="card" onclick="openModal('Engagement Ceremonies', 'Mark the beginning of your forever with breathtaking backdrops, romantic lighting, and flawless ring exchange setups.')">
+                <div class="card-img" style="background-image: url('en.jpg');"></div>
+                <div class="card-content">
+                    <h3>Engagement</h3>
+                    <p>Elegant ring ceremonies featuring sophisticated setups and curated audio-visual arrangements.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openModal('Weddings & Marriages', 'Complete luxury wedding planning. We manage venues, massive floral productions, catering, and day-of coordination.')">
+                <div class="card-img" style="background-image: url('mrg.jpg');"></div>
+                <div class="card-content">
+                    <h3>Marriage</h3>
+                    <p>Grand scale luxury design, exquisite culinary experiences, and comprehensive timeline logistics.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openModal('Anniversary Galas', 'Celebrate years of love with sophisticated banquets, retrospective video timelines, and intimate live music setups.')">
+                <div class="card-img" style="background-image: url('any.jpg');"></div>
+                <div class="card-content">
+                    <h3>Anniversary</h3>
+                    <p>Fine dining configurations, nostalgic decor touches, and seamless dynamic guest hosting.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+
+
+            <div class="card" onclick="openModal('Conferences & Corporate Meetings', 'High-end business environments equipped with premium sound systems, crisp projection screens, and structured seating.')">
+                <div class="card-img" style="background-image: url('met.jpg');"></div>
+                <div class="card-content">
+                    <h3>Conferences & Meetings</h3>
+                    <p>Corporate staging, flawless ultra-HD audio-visual tech, and streamlined registration flows.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+            <div class="card" onclick="openModal('Conferences & Corporate Meetings', 'High-end business environments equipped with premium sound systems, crisp projection screens, and structured seating.')">
+                <div class="card-img" style="background-image: url('hol.jpg');"></div>
+                <div class="card-content">
+                    <h3>Festive Events</h3>
+                    <p>Corporate staging, flawless ultra-HD audio-visual tech, and streamlined registration flows.</p>
+                    <a href="expenses.html"><button style="background-color: #d4af37;height: 30px; width: 100px;border: 0px; border-radius: 20px;"> Check Now </button></a>
+                </div>
+            </div>
+
+</html>

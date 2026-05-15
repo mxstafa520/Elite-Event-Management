@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Feedback Form</title>
+    <style>
+        :root {
+            --primary-color:#d4af37;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --star-color: #d1d5db;
+            --star-active: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .feedback-container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 500px;
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Star Rating System styling */
+        .rating-stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 5px;
+        }
+
+        .rating-stars input {
+            display: none;
+        }
+
+        .rating-stars label {
+            font-size: 32px;
+            color: var(--star-color);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            margin-bottom: 0;
+        }
+
+        .rating-stars input:checked ~ label,
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: var(--star-active);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .thank-you-message {
+            display: none;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .thank-you-message h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .thank-you-message p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo
+        {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo" style="color: #d4af37;">ELITE EVENTS</div>
+        <ul class="nav-links">
+            <li><a href="ax.html">Home</a></li>
+            <li><a href="Events.html" >Events</a></li>
+            <li><a href="expenses.html">Expenses</a></li>
+            <li><a href="feed.html" style="color: #d4af37;">Feedback</a></li>
+        </ul>
+    </nav>
+
+        <div class="feedback-container" id="feedbackBox">
+        <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <h2>We Value Your Feedback</h2>
+            <p class="subtitle">Please let us know how we can improve our service.</p>
+
+            <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Your Rating</label>
+                <div class="rating-stars">
+                    <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="userComments">Comments / Suggestions</label>
+                <textarea id="userComments" placeholder="What did you like or dislike?" required></textarea>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+
+        <div class="thank-you-message" id="thankYouState">
+            <h3>Thank You!</h3>
+            <p>Your feedback has been successfully submitted. We appreciate your time!</p>
+        </div>
+    </div>
+
+    <script>
+        function submitFeedback(event) {
+            // Prevent standard browser page reload behavior
+            event.preventDefault();
+
+            // Capture the form input values
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const comments = document.getElementById('userComments').value;
+
+            // Log properties locally for testing purposes
+            console.log("Feedback Data Submitted:", { name, email, rating, comments });
+
+            // Hide the form visual container element
+            document.getElementById('feedbackForm').style.display = 'none';
+
+            // Show the confirmation state banner 
+            document.getElementById('thankYouState').style.display = 'block';
+
+            /* 
+               To connect this to a live server backend pipeline, you can use fetch():
+               
+               fetch('https://your-backend-api.com', {
+                   method: 'POST',
+                   headers: { 'Content-Type': 'application/json' },
+                   body: JSON.stringify({ name, email, rating, comments })
+               });
+            */
+        }
+    </script>
+</body>
+</html>

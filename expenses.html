@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Events | Premium Event Management</title>
+    <style>
+        :root {
+            --primary: #d4af37;
+            --dark: #111111;
+            --light: #f9f9f9;
+            --gray: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            padding-top: 80px; /* Prevents nav overlay */
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Calculator Section Layout */
+        .calculator-section {
+            padding: 80px 8%;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        .calc-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Input Controls */
+        .space-y-6 > * + * {
+            margin-top: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #ddd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group select, 
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            background: #222;
+            border: 1px solid #444;
+            color: #ffffff;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-group select:focus, 
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Summary Dashboard display */
+        .summary-panel {
+            background: #111;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .summary-header {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 10px;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .metric-label {
+            color: #aaa;
+            font-size: 15px;
+        }
+
+        .metric-value {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .total-row {
+            border-top: 2px dashed #333;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .total-value {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            margin-top: 25px;
+        }
+
+        .btn:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            border-top: 1px solid #222;
+        }
+    </style>    
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ELITE EVENTS</div>
+        <ul class="nav-links">
+            <li><a href="ax.html">Home</a></li>
+            <li><a href="Events.html">Events</a></li>
+            <li><a href="expenses.html" style="color: #d4af37;">Expenses</a></li>
+            <li><a href="feed.html">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <section class="calculator-section" id="calculator">
+        <h2 class="section-title">Event Budget Calculator</h2>
+        <p class="subtitle">Adjust options to view a real-time premium cost estimation.</p>
+        
+        <div class="calc-container">
+            <div class="calc-grid">
+                
+                <!-- Inputs Elements Box -->
+                <div class="space-y-6">
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" onchange="calculateBudget()">
+                            <option value="corporate" data-base="2500">Mee($2,500 base)</option>
+                            <option value="wedding" data-base="4000">Wedding ($4,000 base)</option>
+                            <option value="private" data-base="1500">Private Elite Party ($1,500 base)</option>
+                            <option value="exhibition" data-base="3500">Art & Fashion Exhibition ($3,500 base)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guestCount">Expected Guests</label>
+                        <input type="number" id="guestCount" value="100" min="1" oninput="calculateBudget()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tierType">Catering & Service Tier</label>
+                        <select id="tierType" onchange="calculateBudget()">
+                            <option value="silver" data-perguest="45">Silver Tier ($45/guest)</option>
+                            <option value="gold" data-perguest="85" selected>Gold Premium Tier ($85/guest)</option>
+                            <option value="platinum" data-perguest="150">Elite Platinum Tier ($150/guest)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additions">Production Extras</label>
+                        <select id="additions" onchange="calculateBudget()">
+                            <option value="standard" data-extra="500">Standard AV & Lighting</option>
+                            <option value="premium" data-extra="1800" selected>Premium AV + Live Performers</option>
+                            <option value="ultra" data-extra="4500">Immersive Cinematic Production</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Summary Panel Outputs -->
+                <div class="summary-panel">
+                    <div class="summary-header">Cost Breakdown</div>
+                    
+                    <div class="metric-row">
+                        <span class="metric-label">Base Venue/Management Fee</span>
+                        <span class="metric-value" id="outBase">$0.00</span>
+                    </div>
+                    
+                    <div class="metric-row">
+                        <span class="metric-label">Premium Catering & Staff</span>
+                        <span class="metric-value" id="outCatering">$0.00</span>
+                    </div>
+                    
+                    <div class="metric-row">
+                        <span class="metric-label">Production & Extras</span>
+                        <span class="metric-value" id="outProduction">$0.00</span>
+                    </div>
+
+                    <div class="metric-row total-row">
+                        <span class="metric-label" style="color: #fff; font-weight: 600;">Estimated Total</span>
+                        <span class="total-value" id="outTotal">$0.00</span>
+                    </div>
+
+                    <a href="book.html"><button class="btn">Book Consultation</button></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 ELITE EVENTS. All Rights Reserved.
+    </footer>
+
+    <script>
+        function calculateBudget() {
+            // Fetch select elements
+            const eventSelect = document.getElementById('eventType');
+            const tierSelect = document.getElementById('tierType');
+            const productionSelect = document.getElementById('additions');
+            
+            // Read dataset values dynamically from selected options
+            const baseFee = parseFloat(eventSelect.options[eventSelect.selectedIndex].getAttribute('data-base')) || 0;
+            const costPerGuest = parseFloat(tierSelect.options[tierSelect.selectedIndex].getAttribute('data-perguest')) || 0;
+            const productionFee = parseFloat(productionSelect.options[productionSelect.selectedIndex].getAttribute('data-extra')) || 0;
+            
+            // Read guest count quantity
+            const guests = parseInt(document.getElementById('guestCount').value) || 0;
+            
+            // Handle math logic loops
+            const totalCatering = costPerGuest * guests;
+            const totalEstimate = baseFee + totalCatering + productionFee;
+            
+            // Render updates to HTML text structures
+            document.getElementById('outBase').innerText = formatCurrency(baseFee);
+            document.getElementById('outCatering').innerText = formatCurrency(totalCatering);
+            document.getElementById('outProduction').innerText = formatCurrency(productionFee);
+            document.getElementById('outTotal').innerText = formatCurrency(totalEstimate);
+        }
+
+        function formatCurrency(value) {
+            return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // Run calculations automatically on initial page layout render
+        window.addEventListener('DOMContentLoaded', calculateBudget);
+    </script>
+</body>
+</html>
+
+
